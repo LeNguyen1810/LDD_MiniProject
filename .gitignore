@@ -1,0 +1,14 @@
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+.module-common.o
+modules.order
+Module.symvers
+build.log
+test_sbpipe
+sbpipe_dmesg*.log
+sbpipe_test*.log
+*.log
