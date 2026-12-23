@@ -12,3 +12,13 @@ test_sbpipe
 sbpipe_dmesg*.log
 sbpipe_test*.log
 *.log
+
+# Track verified submission logs
+!logs/
+!logs/*.log
+!logs/*.txt
+
+# Track verified submission logs
+!logs/
+!logs/*.log
+!logs/*.txt

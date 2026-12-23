@@ -1,0 +1,13 @@
+[13042.923125] sbpipe: capacity must be in [64, 67108864]
+[13043.060602] sbpipe: created /dev/sbpipe0
+[13043.066031] sbpipe: created /dev/sbpipe1
+[13043.066161] sbpipe: loaded, major=248 capacity=512
+[13043.193308] sbpipe: unloaded
+[13043.286743] sbpipe: created /dev/sbpipe0
+[13043.287859] sbpipe: created /dev/sbpipe1
+[13043.287979] sbpipe: loaded, major=248 capacity=4096
+[13050.822832] sbpipe: unloaded
+[13050.956897] sbpipe: created /dev/sbpipe0
+[13050.958988] sbpipe: created /dev/sbpipe1
+[13050.959116] sbpipe: loaded, major=248 capacity=4096
+[13113.143128] sbpipe: unloaded

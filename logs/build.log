@@ -1,0 +1,9 @@
+make: Entering directory '/home/nguyen/linux-7.0.14'
+make[1]: Entering directory '/home/nguyen/sbpipe'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+make[1]: Leaving directory '/home/nguyen/sbpipe'
+make: Leaving directory '/home/nguyen/linux-7.0.14'

@@ -1,0 +1,127 @@
+--- sbpipe.c	2026-12-22 17:02:52.298551724 +0000
++++ ../sbpipe_buggy/sbpipe.c	2026-12-22 17:08:28.055938569 +0000
+@@ -91,9 +91,9 @@
+ 		return ret;
+ 
+ 	if (file->f_mode & FMODE_WRITE) {
+-		mutex_lock(&dev->lock);
++		/* BUG: dev->lock removed */
+ 		WRITE_ONCE(dev->writers, dev->writers + 1);
+-		mutex_unlock(&dev->lock);
++		/* BUG: dev->lock unlock removed */
+ 	}
+ 
+ 	return 0;
+@@ -105,10 +105,10 @@
+ 	bool wake_readers = false;
+ 
+ 	if (file->f_mode & FMODE_WRITE) {
+-		mutex_lock(&dev->lock);
++		/* BUG: dev->lock removed */
+ 		WRITE_ONCE(dev->writers, dev->writers - 1);
+ 		wake_readers = (dev->writers == 0);
+-		mutex_unlock(&dev->lock);
++		/* BUG: dev->lock unlock removed */
+ 
+ 		if (wake_readers) {
+ 			smp_mb();
+@@ -133,29 +133,29 @@
+ 
+ 	for (;;) {
+ 		if (file->f_flags & O_NONBLOCK) {
+-			if (!mutex_trylock(&dev->read_lock))
++			if (!1 /* BUG: read_trylock removed */)
+ 				return -EAGAIN;
+ 		} else {
+-			ret = mutex_lock_interruptible(&dev->read_lock);
++			ret = 0 /* BUG: read_lock removed */;
+ 			if (ret)
+ 				return -ERESTARTSYS;
+ 		}
+ 
+-		mutex_lock(&dev->lock);
++		/* BUG: dev->lock removed */
+ 		if (dev->count > 0) {
+ 			n = min(count, dev->count);
+-			mutex_unlock(&dev->lock);
++			/* BUG: dev->lock unlock removed */
+ 			break;
+ 		}
+ 
+ 		if (dev->writers == 0) {
+-			mutex_unlock(&dev->lock);
+-			mutex_unlock(&dev->read_lock);
++			/* BUG: dev->lock unlock removed */
++			/* BUG: read_lock unlock removed */
+ 			return 0;
+ 		}
+ 
+-		mutex_unlock(&dev->lock);
+-		mutex_unlock(&dev->read_lock);
++		/* BUG: dev->lock unlock removed */
++		/* BUG: read_lock unlock removed */
+ 
+ 		if (file->f_flags & O_NONBLOCK)
+ 			return -EAGAIN;
+@@ -174,29 +174,29 @@
+ 	 */
+ 	tmp = kvmalloc(n, GFP_KERNEL);
+ 	if (!tmp) {
+-		mutex_unlock(&dev->read_lock);
++		/* BUG: read_lock unlock removed */
+ 		return -ENOMEM;
+ 	}
+ 
+-	mutex_lock(&dev->lock);
++	/* BUG: dev->lock removed */
+ 	ring_copy_out(dev, tmp, n);
+-	mutex_unlock(&dev->lock);
++	/* BUG: dev->lock unlock removed */
+ 
+ 	if (copy_to_user(user_buf, tmp, n)) {
+ 		kvfree(tmp);
+-		mutex_unlock(&dev->read_lock);
++		/* BUG: read_lock unlock removed */
+ 		return -EFAULT;
+ 	}
+ 
+-	mutex_lock(&dev->lock);
++	/* BUG: dev->lock removed */
+ 	ring_consume(dev, n);
+-	mutex_unlock(&dev->lock);
++	/* BUG: dev->lock unlock removed */
+ 
+ 	smp_mb();
+ 	wake_up_interruptible_all(&dev->writeq);
+ 
+ 	kvfree(tmp);
+-	mutex_unlock(&dev->read_lock);
++	/* BUG: read_lock unlock removed */
+ 	return (ssize_t)n;
+ }
+ 
+@@ -227,13 +227,13 @@
+ 	}
+ 
+ 	for (;;) {
+-		mutex_lock(&dev->lock);
++		/* BUG: dev->lock removed */
+ 
+ 		if ((atomic_write && sbpipe_free(dev) >= total) ||
+ 		    (!atomic_write && sbpipe_free(dev) > 0)) {
+ 			n = atomic_write ? total : min(total, sbpipe_free(dev));
+ 			ring_copy_in(dev, tmp, n);
+-			mutex_unlock(&dev->lock);
++			/* BUG: dev->lock unlock removed */
+ 
+ 			smp_mb();
+ 			wake_up_interruptible_all(&dev->readq);
+@@ -241,7 +241,7 @@
+ 			break;
+ 		}
+ 
+-		mutex_unlock(&dev->lock);
++		/* BUG: dev->lock unlock removed */
+ 
+ 		if (file->f_flags & O_NONBLOCK) {
+ 			ret = -EAGAIN;

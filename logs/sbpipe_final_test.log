@@ -1,0 +1,22 @@
+=== SBPIPE TEST RUN: 2026-12-22T17:13:54+00:00 | KO=/tmp/sbpipe.ko | STRESS=62s ===
+Kernel: 7.0.14 | CPUs: 2
+[PASS] TC01a invalid capacity=32 rejected
+[PASS] TC01b custom capacity=512 applied
+[PASS] TC01c loaded default /dev/sbpipe0, /dev/sbpipe1 (capacity=4096)
+[PASS] TC02 device isolation
+[PASS] TC03 FIFO and ring wrap-around
+[PASS] TC04 blocking read
+[PASS] TC05 EOF when no writer
+[PASS] TC06 blocking write when full
+[PASS] TC07 atomic write <= 64B
+[PASS] TC08 O_NONBLOCK (incl. read_lock regression)
+[PASS] TC09 signal interruption (-ERESTARTSYS)
+[PASS] TC10 invalid user pointer (-EFAULT)
+[PASS] TC11 poll() states and wake-up
+[PASS] TC12 lseek() -> -ESPIPE
+[PASS] CORE suite (TC02..TC12)
+[PASS] TC13a rmmod refused while device open
+[PASS] TC13b clean unload left no nodes/module
+[PASS] TC14 stress (4W/4R/62s): sent=592881 pkts (37944384 B), recv=592881 pkts (37944384 B), 0 lost/dup/corrupt
+[PASS] DMESG clean (no oops/BUG/WARNING/Call Trace)
+=== SUMMARY: FAIL=0 | dmesg saved at /tmp/sbpipe_logs/sbpipe_dmesg_delta.log ===
