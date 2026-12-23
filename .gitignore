@@ -17,8 +17,3 @@ sbpipe_test*.log
 !logs/
 !logs/*.log
 !logs/*.txt
-
-# Track verified submission logs
-!logs/
-!logs/*.log
-!logs/*.txt
